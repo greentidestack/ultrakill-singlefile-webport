@@ -1206,7 +1206,7 @@ window.ukEnsureChapter = async function(chapterId, setLoad) {
         }
 
         document.getElementById("launcher-shell").hidden = true;
-await window.ukEnsureChapter(chapterId, setLoad);
+playerRoot.hidden = false; playerRoot.hidden = false; await window.ukEnsureChapter(chapterId, setLoad);
 state.singleChunkIndex = indexSingleChunks();
         document.body.classList.add("is-playing");
         playerRoot.hidden = false;
@@ -1215,9 +1215,9 @@ state.singleChunkIndex = indexSingleChunks();
         // Set ?scene= safely for Bootstrap.cs
         try {
           var url = new URL(window.location.href);
-          url.searchParams.set("scene", sceneName);
-          if (window.location.protocol !== "file:") {
-            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          // clean hash only
+          if (true) {
+            window.location.hash = "scene=" + encodeURIComponent(sceneName);
           } else {
             window.location.hash = "scene=" + encodeURIComponent(sceneName);
           }
